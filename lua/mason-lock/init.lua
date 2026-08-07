@@ -2,6 +2,7 @@ local registry = require "mason-registry"
 
 local M = {}
 M.lockfile_path = vim.fn.stdpath("config") .. "/mason-lock.json"
+M.auto_update_lockfile = true
 M._restore_in_progress = false
 
 function M.read_file(file)
@@ -134,8 +135,15 @@ function M.setup(cfg)
         M.lockfile_path = cfg.lockfile_path
     end
 
+    if cfg and cfg.auto_update_lockfile ~= nil then
+        M.auto_update_lockfile = cfg.auto_update_lockfile
+    end
+    
     M.add_commands()
-    M.add_event_listeners()
+
+    if M.auto_update_lockfile then
+        M.add_event_listeners()
+    end
 end
 
 return M
