@@ -9,15 +9,16 @@ Provides lockfile functionality to [mason.nvim](https://github.com/williamboman/
 require("lazy").setup({
   "zapling/mason-lock.nvim", init = function()
     require("mason-lock").setup({
-        lockfile_path = vim.fn.stdpath("config") .. "/mason-lock.json" -- (default)
-    }) 
+        lockfile_path = vim.fn.stdpath("config") .. "/mason-lock.json", -- (default)
+        auto_update_lockfile = true -- (default)
+    })
   end},
 })
 ```
 
 ## Usage
 
-Installing and updating packages via `:Mason` updates the lockfile automatically.
+Installing and updating packages via `:Mason` updates the lockfile automatically, unless `auto_update_lockfile` is set to false.
 
 - `:MasonLock` Creates a lockfile that includes all currently installed packages
 - `:MasonLockRestore` Re-installs all packages with the version specified in the lockfile
