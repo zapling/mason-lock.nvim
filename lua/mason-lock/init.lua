@@ -134,8 +134,17 @@ function M.setup(cfg)
         M.lockfile_path = cfg.lockfile_path
     end
 
+    local auto_update_lockfile = true
+
+    if cfg and cfg.auto_update_lockfile ~= nil then
+        auto_update_lockfile = cfg.auto_update_lockfile
+    end
+
     M.add_commands()
-    M.add_event_listeners()
+
+    if auto_update_lockfile then
+        M.add_event_listeners()
+    end
 end
 
 return M
